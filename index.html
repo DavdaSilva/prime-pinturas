@@ -4,13 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRIME PINTURAS | Pintura residencial e comercial de alto padrão (site demonstrativo)</title>
-<meta name="description" content="Modelo de site para empresa de pintura: serviços, galeria de antes e depois, orçamento pelo WhatsApp.">
+<meta name="description" content="Pintura residencial e comercial com acabamento de alto padrão: serviços, antes e depois e orçamento rápido pelo WhatsApp. Site demonstrativo.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M18 48V16h16a10 10 0 0 1 0 20H26' fill='none' stroke='%23c8a85a' stroke-width='6'/%3E%3C/svg%3E">
+<!-- Open Graph: troque SEU-SITE pelo domínio real após publicar (a imagem precisa de URL absoluta) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="PRIME PINTURAS | Pintura de alto padrão (demonstrativo)">
+<meta property="og:description" content="Pintura residencial e comercial com acabamento premium. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:image" content="https://SEU-SITE.netlify.app/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <header class="header" id="topo">
   <div class="container nav">
@@ -27,24 +38,20 @@
   </div>
 </header>
 
-<main>
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-txt">
-      <h1>Acabamento que valoriza cada ambiente.</h1>
-      <p>Pintura residencial e comercial com planejamento, proteção total dos móveis e entrega no prazo combinado.</p>
-      <div class="hero-cta">
-        <a href="#orcamento" class="btn">Pedir orçamento</a>
-        <a href="#galeria" class="btn btn-line">Ver antes e depois</a>
-      </div>
-    </div>
-    <div class="swatches" aria-hidden="true">
-      <div class="chip c1"><span>Dourado Fosco</span><small>PP-101</small></div>
-      <div class="chip c2"><span>Branco Galeria</span><small>PP-204</small></div>
-      <div class="chip c3"><span>Cinza Concreto</span><small>PP-318</small></div>
-      <div class="chip c4"><span>Preto Absoluto</span><small>PP-450</small></div>
+<main id="conteudo">
+<section class="hero" aria-labelledby="heroTitulo">
+  <div class="hero-media">
+    <img src="images/hero.jpg" alt="Sala ampla com paredes recém-pintadas em tom neutro e acabamento uniforme" width="1600" height="1000" fetchpriority="high" decoding="async" onerror="this.remove()">
+  </div>
+  <div class="container hero-txt">
+    <h1 id="heroTitulo">Acabamento que valoriza cada ambiente.</h1>
+    <p>Pintura residencial e comercial com planejamento, proteção total dos móveis e entrega no prazo combinado.</p>
+    <div class="hero-cta">
+      <a href="#orcamento" class="btn">Pedir orçamento</a>
+      <a href="#galeria" class="btn btn-line">Ver trabalhos</a>
     </div>
   </div>
+  <span class="hero-credit">Imagem demonstrativa</span>
 </section>
 
 <section class="section light" id="sobre">
@@ -74,7 +81,7 @@
 <section class="section alt" id="galeria">
   <div class="container">
     <h2>Galeria de antes e depois</h2>
-    <p class="lead">Arraste o controle para comparar. As imagens abaixo são ilustrações demonstrativas.</p>
+    <p class="lead">Arraste o controle (ou use as setas do teclado) para comparar. As fotos desta seção são imagens demonstrativas e não representam obras realizadas pela empresa.</p>
     <div class="grid3" id="galeriaGrid" aria-live="polite"></div>
   </div>
 </section>
@@ -109,17 +116,18 @@
       <h2>Peça seu orçamento</h2>
       <p class="lead">Preencha os dados e enviaremos a solicitação pelo WhatsApp, já organizada.</p>
       <p class="note">Telefone e endereço deste modelo são demonstrativos. Configure os dados reais no início do arquivo script.js.</p>
+      <p class="aviso" id="avisoDemo" role="status" hidden></p>
     </div>
     <form id="formOrcamento" novalidate>
-      <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
-      <label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" inputmode="tel" required></label>
+      <label>Nome<input type="text" name="nome" autocomplete="name" maxlength="80" required></label>
+      <label>Telefone com DDD<input type="tel" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" maxlength="16" required></label>
       <div class="row">
         <label>Serviço<select name="servico" required><option value="">Selecione</option></select></label>
         <label>Tipo de imóvel<select name="imovel" required><option value="">Selecione</option><option>Apartamento</option><option>Casa</option><option>Comercial</option><option>Condomínio</option></select></label>
       </div>
       <label>Área aproximada em m² (opcional)<input type="number" name="area" min="1" inputmode="numeric"></label>
-      <label>Detalhes do serviço<textarea name="mensagem" rows="4"></textarea></label>
-      <p class="erro" id="formErro" role="alert"></p>
+      <label>Detalhes do serviço<textarea name="mensagem" rows="4" maxlength="600"></textarea></label>
+      <p class="erro" id="formErro" role="alert" aria-live="assertive"></p>
       <button type="submit" class="btn">Enviar pelo WhatsApp</button>
     </form>
   </div>
@@ -129,16 +137,17 @@
 <footer class="footer">
   <div class="container foot-grid">
     <div><strong class="logo" data-empresa>PRIME PINTURAS</strong><p>Site demonstrativo reutilizável. Todos os dados são fictícios.</p></div>
-    <div><h3>Contato (demonstrativo)</h3><p id="footTel"></p><p id="footEnd"></p></div>
-    <div><h3>Navegação</h3><p><a href="#servicos">Serviços</a></p><p><a href="#galeria">Antes e depois</a></p><p><a href="#orcamento">Orçamento</a></p></div>
+    <div><p class="fh">Contato (demonstrativo)</p><p id="footTel"></p><p id="footEnd"></p></div>
+    <div><p class="fh">Navegação</p><p><a href="#servicos">Serviços</a></p><p><a href="#galeria">Antes e depois</a></p><p><a href="#orcamento">Orçamento</a></p></div>
   </div>
   <div class="container copy">© <span id="ano"></span> <span data-empresa>PRIME PINTURAS</span>. Modelo para fins de demonstração.</div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><span class="sr">Falar no WhatsApp</span>
   <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11 19.9L3 29l6.300-2A13 13 0 1 0 16 3Zm0 23.600c-2 0-3.900-.6-5.500-1.600l-.4-.2-3.700 1.200 1.200-3.600-.3-.4A10.600 10.600 0 1 1 16 26.600Zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.400 3.400 14.700 14.700 0 0 0 5.700 5c2.100.9 2.900 1 3.900.8a3.300 3.300 0 0 0 2.200-1.600 2.700 2.700 0 0 0 .2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
 
-<script src="script.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
 </body>
 </html>

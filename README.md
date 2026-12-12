@@ -1,60 +1,65 @@
-# PRIME PINTURAS: modelo de site (demonstrativo)
+# PRIME PINTURAS: modelo de site (versão 2.0, demonstrativo)
 
-## 1. Estrutura de arquivos
+HTML5, CSS3 e JavaScript puro. Sem frameworks, sem banco de dados, sem chaves ou senhas.
+
+## 1. Estrutura
 
 ```
 prime-pinturas/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+└── images/
+    ├── hero.jpg          1600x1000 (foto do banner)
+    ├── og.jpg            1200x630  (pré-visualização ao compartilhar o link)
+    ├── antes-1.jpg  / depois-1.jpg   1200x900 (mesma proporção 4:3 e mesmo enquadramento)
+    ├── antes-2.jpg  / depois-2.jpg   1200x900
+    └── antes-3.jpg  / depois-3.jpg   1200x900
 ```
 
-Os três arquivos ficam na mesma pasta, na raiz. Abra `index.html` no navegador para testar localmente.
+## 2. Fotografias (obrigatório para o visual premium)
 
-## 2. Personalizar para um novo cliente
+O código não traz fotos. Sem os arquivos, o banner fica preto e cada comparador mostra o aviso "Adicione as fotos em images/".
 
-Edite só o bloco `CONFIG` no início do `script.js`: nome, WhatsApp (formato `5521999999999`), telefone e endereço exibidos. Depois ajuste as listas `SERVICOS` e `GALERIA`, e os textos do `index.html` (seção "Empresa" e depoimentos). Remova as etiquetas "fictício" e "demonstrativo" somente quando tiver dados e depoimentos reais autorizados.
+- Fontes gratuitas com licença de uso comercial: Unsplash, Pexels, Pixabay. Busque "interior painting", "painted living room", "house painter", "modern facade".
+- Confira a licença de cada foto e guarde o link do autor.
+- Para antes e depois, use duas fotos do mesmo ambiente e ângulo. Com fotos de bancos de imagens, mantenha `demo: true` na lista `GALERIA`. Isso exibe "imagem demonstrativa" e evita passar a foto por obra da empresa.
+- Exporte em JPG, com 200 KB a 400 KB por arquivo (use squoosh.app).
+- Remova o selo "Imagem demonstrativa" do banner (`.hero-credit` no `index.html`) só se a foto for real e do cliente.
 
-## 3. Publicar: GitHub + Netlify
+## 3. Personalizar para um cliente
 
-### GitHub
-1. Crie uma conta em github.com e clique em **New repository**.
-2. Nome: `prime-pinturas` (um repositório por cliente). Deixe sem README e sem .gitignore.
-3. No terminal, dentro da pasta do projeto:
+No início do `script.js`, edite `CONFIG` (nome, WhatsApp, telefone, endereço), `SERVICOS` e `GALERIA`. WhatsApp no formato `5521999999999`. Enquanto o número for demonstrativo, o formulário e o botão flutuante não abrem o WhatsApp: mostram o aviso de que o número precisa ser configurado.
+
+No `index.html`, troque o texto da seção Empresa, o `og:title` e o `og:image` (`SEU-SITE` pelo domínio real, depois de publicar).
+
+## 4. Publicar (branch versao-2, GitHub e Netlify)
 
 ```bash
-git init
+git checkout -b versao-2
 git add .
-git commit -m "Primeira versão do site"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/prime-pinturas.git
-git push -u origin main
+git commit -m "Versão 2.0: foto no banner, galeria, validação e SEO"
+git push -u origin versao-2
 ```
 
-### Netlify
-1. Acesse app.netlify.com e entre com sua conta GitHub.
-2. **Add new site → Import an existing project → GitHub** e escolha o repositório.
-3. Configurações de build: **Build command** vazio; **Publish directory** `.` (ou vazio).
-4. Clique em **Deploy**. O site abre em um endereço `nome.netlify.app`.
-5. Em **Site configuration → Change site name** escolha um nome melhor.
-6. Domínio próprio: **Domain management → Add a domain**. O HTTPS é ativado automaticamente.
-7. Daqui em diante, cada `git push` publica a atualização sozinho.
+No Netlify, o push na `versao-2` gera um endereço de pré-visualização (Deploy Previews / Branch deploys, ative em *Site configuration → Build & deploy → Branches*). Quando aprovar, no GitHub abra um Pull Request de `versao-2` para `main` e faça o merge. Publish directory: `.`; build command vazio.
 
-Sem Git: também dá para arrastar a pasta inteira em app.netlify.com/drop.
+## 5. Testes a executar
 
-## 4. Segunda etapa: galeria administrável (planejamento)
+1. **Rolagem horizontal**: abra em 360, 390, 768, 1024 e 1440 px (DevTools → modo dispositivo). Não pode haver barra horizontal nem elementos cortados.
+2. **Menu desktop**: cada link leva à seção certa; o cabeçalho fica sólido ao rolar.
+3. **Menu mobile**: abre e fecha pelo botão, pelo Esc, ao tocar em um link e ao tocar fora. O botão de orçamento ocupa a largura do menu.
+4. **Banner**: foto carregada e sem deformação; texto legível; os dois botões levam a `#orcamento` e `#galeria`.
+5. **Comparador**: arraste com mouse e dedo (a página ainda rola na vertical); use as setas do teclado após focar (Tab); o foco aparece. Apague uma imagem de `images/` e confira o aviso.
+6. **Formulário vazio**: enviar vazio mostra erro e foca o primeiro campo inválido.
+7. **Telefone**: teste `(21) 99999-9999` (válido), `(21) 3333-4444` (fixo válido), `123`, `(00) 99999-9999` e `(21) 89999-9999` (inválidos). A máscara é aplicada ao digitar.
+8. **WhatsApp demonstrativo**: com `5500000000000`, o envio e o botão flutuante mostram o aviso e não abrem nada.
+9. **WhatsApp real**: coloque um número seu em `CONFIG.whatsapp`, envie o formulário no celular e no computador. A mensagem deve chegar com acentos, quebras de linha e `²` corretos. Teste com pop-up bloqueado.
+10. **Acessibilidade**: navegue só com Tab (o link "Ir para o conteúdo" aparece primeiro); teste com leitor de tela se possível.
+11. **Desempenho**: rode o Lighthouse (Chrome) em celular. Meta: Performance, Acessibilidade e SEO acima de 90.
+12. **Compartilhamento**: após publicar, teste o link no WhatsApp e confira a imagem `og.jpg`.
 
-Solução recomendada: **Supabase** (plano gratuito atende bem), usando HTML/JS puro, sem backend próprio.
+## 6. Segunda etapa (não implementada nesta versão)
 
-- **Authentication**: um usuário administrador (e-mail e senha) criado no painel do Supabase. Cadastro público desativado.
-- **Storage**: bucket público `galeria` para as fotos. Upload e exclusão permitidos só para o administrador (políticas RLS).
-- **Tabela `galeria`**: `id`, `titulo`, `antes_url`, `depois_url`, `ordem`, `criado_em`.
-  - Leitura pública (`select` liberado para `anon`).
-  - Inserção, edição e exclusão só para usuário autenticado.
-- **Página `admin.html`**: login, lista da galeria com botão Excluir, formulário com título e duas imagens (antes/depois), com compressão no navegador antes do envio.
-- **Site público**: o `script.js` busca a tabela e chama `renderGaleria(lista)`, que já existe. Se a busca falhar, usa a lista `GALERIA` local como reserva.
-- **Segurança**: no front-end só vai a chave `anon` (pública por design). A proteção real está nas políticas RLS. Nunca coloque a `service_role` no código. Adicione `<meta name="robots" content="noindex">` no `admin.html`.
-- **Por cliente**: um projeto Supabase por cliente, trocando apenas URL e chave no arquivo de configuração.
-
-Alternativa sem banco: Netlify Identity + Decap CMS (edição via Git). É mais simples, mas cada alteração vira um novo deploy.
+Galeria administrável com Supabase: autenticação para um administrador, Storage para as fotos e tabela `galeria` com leitura pública e escrita restrita por RLS. O `script.js` já isola a galeria em `renderGaleria(lista)`, então a integração troca só a origem da lista. Nunca coloque a chave `service_role` no código.
